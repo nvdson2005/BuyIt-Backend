@@ -1,0 +1,17 @@
+FROM node:25-alpine
+
+WORKDIR /app
+
+# Install dependencies first (for better caching)
+COPY package*.json ./
+RUN npm install
+
+# Copy application code
+COPY . .
+
+# Expose port
+EXPOSE 3001
+
+# Use nodemon for development (hot reload)
+CMD ["npm", "start"]
+
